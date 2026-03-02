@@ -1,0 +1,9 @@
+/bin/
+/build/
+/dist/
+*.exe
+*.test
+*.out
+
+/bin666
+/zzz
