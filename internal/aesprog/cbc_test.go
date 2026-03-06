@@ -61,8 +61,8 @@ func TestCBC_LAB_Encrypt_LIB_Decrypt(t *testing.T) {
 			t.Fatalf("слишком короткий шифротекст для %q: %d байт", pt, len(fullCT))
 		}
 		gotIV := fullCT[:BlockSize]
-		//ct := fullCT[BlockSize:] // т.к расшифровываю стдшкой, которая не знает про IV в начале
-		var ct []byte
+		ct := fullCT[BlockSize:] // т.к расшифровываю стдшкой, которая не знает про IV в начале
+
 		if !bytes.Equal(gotIV, iv) {
 			t.Fatalf("не совпадает iv \nЖДАЛИ: %x\nполучили : %x", iv, gotIV)
 		}
