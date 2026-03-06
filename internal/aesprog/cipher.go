@@ -171,7 +171,7 @@ func (c *Cipher) BlockCipherEncrypt(block16 []byte) ([]byte, error) {
 	return out, nil
 }
 
-//ДЕшифрование !!!!!!!!!!!!!!!!!!!!!!!!!!
+// РАСшифрование !!!!!!!!!!!!!!!!!!!!!!!!!!
 
 func (c *Cipher) Decrypt(data []byte, iv []byte) ([]byte, error) {
 	if c.block == nil {

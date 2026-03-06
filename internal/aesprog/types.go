@@ -7,6 +7,7 @@ import (
 )
 
 const BlockSize = 16
+const KeySize = 16
 
 type Mode int
 type Padding int
@@ -37,9 +38,9 @@ var (
 )
 
 type Cipher struct {
-	block cipher.Block
-	mode  Mode
-	state []byte
+	block cipher.Block // тут для AES
+	mode  Mode         // тут для режима
+	state []byte       // это вектор начального состояния ( Дальше сюда обновляюсь P.S.-новые значения после итерации )
 
 	ctrNonce    [4]byte // nonce
 	ctrNonceSet bool
@@ -50,7 +51,7 @@ func NewCipher() *Cipher { return &Cipher{} }
 func (c *Cipher) Reset() { c.state = nil }
 
 func (c *Cipher) SetKey(key []byte) error {
-	if len(key) != 16 {
+	if len(key) != KeySize {
 		return ErrInvalidKeyLen
 	}
 	b, err := aes.NewCipher(key)
